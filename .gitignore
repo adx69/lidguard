@@ -1,0 +1,17 @@
+.build/
+.swiftpm/
+dist/
+DerivedData/
+.DS_Store
+*.xcuserstate
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.cer
+*.key
+*.mobileprovision
+*.provisionprofile
+*.log
+LidGuard Diagnostics*.json
