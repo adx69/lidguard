@@ -5,15 +5,14 @@ let package = Package(
     name: "LidGuard",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "LidCore", targets: ["LidCore"]),
-        .library(name: "LidSystem", targets: ["LidSystem"]),
-        .executable(name: "LidGuardDaemon", targets: ["LidGuardDaemon"]),
-        .executable(name: "LidGuard", targets: ["LidGuard"])
+        .executable(name: "LidGuard", targets: ["LidGuard"]),
+        .executable(name: "LidGuardDaemon", targets: ["LidGuardDaemon"])
     ],
     targets: [
         .target(name: "LidCore"),
         .target(name: "LidSystem", dependencies: ["LidCore"]),
+        .executableTarget(name: "LidGuard", dependencies: ["LidCore", "LidSystem"]),
         .executableTarget(name: "LidGuardDaemon", dependencies: ["LidCore", "LidSystem"]),
-        .executableTarget(name: "LidGuard", dependencies: ["LidCore", "LidSystem"])
+        .testTarget(name: "LidCoreTests", dependencies: ["LidCore", "LidSystem"])
     ]
 )
